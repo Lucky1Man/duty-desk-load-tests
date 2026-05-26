@@ -10,4 +10,5 @@ object Protocols {
     .baseUrl(baseUrl)
     .acceptHeader("application/json")
     .contentTypeHeader("application/json")
+    .shareConnections  // all virtual users share one connection pool — reduces ephemeral port usage drastically
 }

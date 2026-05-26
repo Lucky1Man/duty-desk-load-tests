@@ -22,21 +22,25 @@ docker compose up -d --build
 Wait ~30s for all containers to be healthy.
 
 **2. Seed test data** (creates participants.csv and templates.csv)
-```bash
-cd D:/prejects/DutyManager/duty-manager-load-tests
-BASE_URL=http://localhost:80 bash seed-data.sh
+```powershell
+cd D:\prejects\DutyManager\duty-manager-load-tests
+$env:BASE_URL = "http://localhost:80"
+$env:ADMIN_EMAIL = "orest@gmail.com"      # email of any ADMIN participant in the DB
+$env:ADMIN_PASSWORD = "yourpassword"       # that admin's password
+.\seed-data.ps1
 ```
 This registers 20 test users and 10 templates via the live API and writes their UUIDs + JWTs into the CSV files Gatling will use.
 
 **3. Run the simulation** (repeat 3 times, keep the median run)
-```bash
-TARGET_URL=http://localhost:80 mvn gatling:test -Dgatling.simulationClass=dutydesk.DutyDeskSimulation
+```powershell
+$env:TARGET_URL = "http://localhost:80"
+mvn gatling:test "-Dgatling.simulationClass=dutydesk.DutyDeskSimulation"
 ```
 Runs ~19 minutes. Watch Grafana at `http://localhost:3000` live during the test — take a screenshot around minute 15 when it hits 200 users.
 
 **4. Save the results**
-```bash
-cp -r target/gatling/* results/microservices/
+```powershell
+Copy-Item -Recurse target/gatling/* results/microservices/
 ```
 
 ---
@@ -53,19 +57,23 @@ docker compose up -d --build
 ```
 
 **2. Re-seed** — the monolith has a separate database, UUIDs will be different
-```bash
-cd D:/prejects/DutyManager/duty-manager-load-tests
-BASE_URL=http://localhost:8080 bash seed-data.sh
+```powershell
+cd D:\prejects\DutyManager\duty-manager-load-tests
+$env:BASE_URL = "http://localhost:8080"
+$env:ADMIN_EMAIL = "orest@gmail.com"
+$env:ADMIN_PASSWORD = "yourpassword"
+.\seed-data.ps1
 ```
 
 **3. Run** (repeat 3 times)
-```bash
-TARGET_URL=http://localhost:8080 mvn gatling:test -Dgatling.simulationClass=dutydesk.DutyDeskSimulation
+```powershell
+$env:TARGET_URL = "http://localhost:8080"
+mvn gatling:test "-Dgatling.simulationClass=dutydesk.DutyDeskSimulation"
 ```
 
 **4. Save results**
-```bash
-cp -r target/gatling/* results/monolith/
+```powershell
+Copy-Item -Recurse target/gatling/* results/monolith/
 ```
 
 ---

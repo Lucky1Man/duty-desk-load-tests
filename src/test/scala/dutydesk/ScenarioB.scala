@@ -18,9 +18,12 @@ object ScenarioB {
     )
     .pause(200.milliseconds)
     .exec(
+      // @GetMapping(params = {"page","pageSize"}) — both params are required
       http("Get Templates")
         .get("/api/v1/templates")
         .header("Authorization", "Bearer ${jwt}")
+        .queryParam("page", "0")
+        .queryParam("pageSize", "50")
         .check(status.is(200))
     )
 

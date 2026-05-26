@@ -12,9 +12,19 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <gatling.version>3.9.5</gatling.version>
+        <!-- Gatling 3.9.5 ships Scala 2.13.10 which cannot parse Java 21 class files.
+             Override to 2.13.12 which fixes the constant-pool parser. Scala 2.13.x is
+             binary-compatible, so Gatling's jars (compiled with 2.13.10) still work. -->
+        <scala.version>2.13.12</scala.version>
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+            <version>${scala.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>io.gatling.highcharts</groupId>
             <artifactId>gatling-charts-highcharts</artifactId>
@@ -31,6 +41,9 @@
                 <groupId>net.alchim31.maven</groupId>
                 <artifactId>scala-maven-plugin</artifactId>
                 <version>4.8.1</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>

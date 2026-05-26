@@ -10,11 +10,12 @@ object Feeders {
   val templateFeeder = csv("templates.csv").random
 
   // Generates from/to pairs covering the last 30 days — no CSV needed
+  // Controller params are LocalDateTime, so format must be ISO_LOCAL_DATE_TIME (e.g. 2024-01-15T00:00:00)
   val dateRangeFeeder = Iterator.continually {
-    import java.time.LocalDate
+    import java.time.LocalDateTime
     import java.time.format.DateTimeFormatter
-    val fmt = DateTimeFormatter.ISO_LOCAL_DATE
-    val to = LocalDate.now()
+    val fmt = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    val to = LocalDateTime.now()
     val from = to.minusDays(30)
     Map("from" -> from.format(fmt), "to" -> to.format(fmt))
   }

@@ -13,7 +13,7 @@ echo "Seeding against $BASE_URL"
 # Get admin JWT
 ADMIN_JWT=$(curl -sf -X POST "$BASE_URL/api/v1/auth/authenticate" \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@dutydesk.com","password":"Admin1-"}' | jq -r '.token')
+  -d '{"email":"admin@dutydesk.com","password":"Admin-1"}' | jq -r '.token')
 echo "Admin authenticated."
 
 # Register 20 test participants and collect their UUIDs + JWTs
